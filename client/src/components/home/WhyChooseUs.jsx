@@ -64,7 +64,7 @@ const WhyChooseUs = () => {
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
           {features.map((feat, idx) => {
             const Icon = feat.icon;
             return (
@@ -75,7 +75,7 @@ const WhyChooseUs = () => {
                 viewport={{ once: true }}
                 transition={{ duration: 0.45, delay: idx * 0.08, ease: 'easeOut' }}
                 whileHover={{ y: -6 }}
-                className="p-8 rounded-2xl bg-white dark:bg-[#18202C] border border-gray-100 dark:border-gray-800 shadow-soft hover:shadow-card transition-all duration-200"
+                className="p-6 sm:p-8 rounded-2xl bg-white dark:bg-[#18202C] border border-gray-100 dark:border-gray-800 shadow-soft hover:shadow-card transition-all duration-200"
               >
                 <div
                   className="w-14 h-14 rounded-2xl flex items-center justify-center mb-6 transition-transform group-hover:scale-110"

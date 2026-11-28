@@ -34,7 +34,7 @@ const HeroSection = () => {
             initial={{ opacity: 0, x: -40 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.7, ease: 'easeOut' }}
-            className="lg:col-span-6 xl:col-span-6 flex flex-col items-start"
+            className="lg:col-span-6 xl:col-span-6 flex flex-col items-center lg:items-start text-center lg:text-left"
           >
             {/* Small Label Pill: • E-LEARNING PLATFORM */}
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F45B48]/10 text-[#F45B48] font-semibold text-xs tracking-wider uppercase mb-6 shadow-xs border border-[#F45B48]/20">
@@ -43,7 +43,7 @@ const HeroSection = () => {
             </div>
 
             {/* Main Heading */}
-            <h1 className="font-heading font-black text-4xl sm:text-5xl lg:text-[54px] leading-[1.12] text-[#171B25] dark:text-white tracking-tight mb-6">
+            <h1 className="font-heading font-black text-3xl sm:text-5xl lg:text-[54px] leading-[1.12] text-[#171B25] dark:text-white tracking-tight mb-6">
               Unlock Your Potential<br />
               with{' '}
               <span className="text-[#F45B48] relative inline-block">
@@ -67,12 +67,12 @@ const HeroSection = () => {
             </h1>
 
             {/* Sub-description */}
-            <p className="text-[#64748B] dark:text-gray-300 text-base sm:text-lg leading-relaxed max-w-xl mb-8">
+            <p className="text-[#64748B] dark:text-gray-300 text-sm sm:text-lg leading-relaxed max-w-xl mb-8">
               Gain competitive industry skills through production-quality curriculum, live interactive masterclasses, peer group discussions, and accredited certifications.
             </p>
 
             {/* CTA Buttons */}
-            <div className="flex flex-wrap items-center gap-4 sm:gap-6 mb-12">
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 sm:gap-6 mb-10 sm:mb-12">
               <Link
                 to="/courses"
                 className="inline-flex items-center justify-center gap-2 px-7 py-4 text-base font-semibold text-white bg-[#128F80] hover:bg-[#087568] rounded-xl shadow-md hover:shadow-lg transition-all duration-200 active:scale-95 group"
@@ -94,7 +94,7 @@ const HeroSection = () => {
             </div>
 
             {/* Statistics Section */}
-            <div className="pt-6 border-t border-gray-200/80 dark:border-gray-800 flex flex-wrap items-center gap-6 sm:gap-8">
+            <div className="pt-6 border-t border-gray-200/80 dark:border-gray-800 flex flex-wrap items-center justify-center lg:justify-start gap-5 sm:gap-8">
               {/* Learners */}
               <div className="flex items-center gap-3">
                 <div className="flex -space-x-3 overflow-hidden">

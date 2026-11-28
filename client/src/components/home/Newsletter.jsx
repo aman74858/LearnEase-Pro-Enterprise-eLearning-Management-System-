@@ -31,7 +31,7 @@ const Newsletter = () => {
           <div className="absolute -right-16 -bottom-16 w-64 h-64 rounded-full bg-white/10 blur-xl pointer-events-none"></div>
 
           <div className="relative z-10 max-w-2xl mx-auto text-center">
-            <h2 className="font-heading font-black text-3xl sm:text-4xl mb-4">
+            <h2 className="font-heading font-black text-2xl sm:text-4xl mb-4">
               Stay Ahead with Weekly Engineering Insights
             </h2>
             <p className="text-white/80 text-sm sm:text-base leading-relaxed mb-8">

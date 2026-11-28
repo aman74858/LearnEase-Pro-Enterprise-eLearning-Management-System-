@@ -62,7 +62,7 @@ const DashboardLayout = () => {
   const currentLinks = isAdmin ? adminLinks : isInstructor ? instructorLinks : studentLinks;
 
   return (
-    <div className="min-h-screen bg-[#F5F7FA] dark:bg-[#0F1319] flex flex-col md:flex-row transition-colors">
+    <div className="min-h-screen bg-[#F5F7FA] dark:bg-[#0F1319] flex flex-col md:flex-row transition-colors relative">
       
       {/* Mobile Top Header */}
       <div className="md:hidden bg-white dark:bg-[#18202C] px-4 py-3 border-b border-gray-200 dark:border-gray-800 flex items-center justify-between sticky top-0 z-40">
@@ -78,9 +78,17 @@ const DashboardLayout = () => {
         </div>
       </div>
 
+      {/* Mobile Sidebar Backdrop */}
+      {sidebarOpen && (
+        <div
+          className="fixed inset-0 z-40 bg-black/40 md:hidden"
+          onClick={() => setSidebarOpen(false)}
+        />
+      )}
+
       {/* Sidebar Navigation */}
       <aside
-        className={`fixed md:sticky top-0 left-0 h-screen w-72 bg-white dark:bg-[#18202C] border-r border-gray-100 dark:border-gray-800 p-6 flex flex-col justify-between z-50 transform transition-transform duration-200 ${
+        className={`fixed md:sticky top-0 left-0 h-screen w-72 bg-white dark:bg-[#18202C] border-r border-gray-100 dark:border-gray-800 p-5 sm:p-6 flex flex-col justify-between z-50 transform transition-transform duration-200 overflow-y-auto ${
           sidebarOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'
         }`}
       >
@@ -158,7 +166,7 @@ const DashboardLayout = () => {
       </aside>
 
       {/* Main Content Viewport */}
-      <main className="flex-1 p-4 sm:p-8 lg:p-10 max-w-7xl overflow-y-auto">
+      <main className="flex-1 p-4 sm:p-6 lg:p-10 min-w-0 overflow-y-auto">
         <Outlet />
       </main>
 

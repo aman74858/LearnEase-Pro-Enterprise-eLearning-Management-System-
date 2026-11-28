@@ -263,7 +263,7 @@ const CourseDetailsPage = () => {
     <div className="pt-28 pb-20 bg-[#F5F7FA] dark:bg-[#0F1319] min-h-screen transition-colors">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Top Header Card */}
-        <div className="bg-white dark:bg-[#18202C] rounded-3xl p-6 sm:p-10 border border-gray-100 dark:border-gray-800 shadow-soft mb-8">
+        <div className="bg-white dark:bg-[#18202C] rounded-3xl p-5 sm:p-10 border border-gray-100 dark:border-gray-800 shadow-soft mb-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             {/* Left Info */}
             <div className="lg:col-span-8">
@@ -361,7 +361,7 @@ const CourseDetailsPage = () => {
               </div>
 
               {/* Price & Action Header */}
-              <div className="flex items-center justify-between mb-6">
+              <div className="flex flex-wrap items-start justify-between gap-3 mb-6">
                 <div>
                   {course.isFree ? (
                     <div className="flex items-baseline gap-2">

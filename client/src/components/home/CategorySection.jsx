@@ -74,7 +74,7 @@ const CategorySection = () => {
         </motion.div>
 
         {/* Categories Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
           {categories.slice(0, 8).map((cat, idx) => {
             const IconComponent = iconMap[cat.icon] || Code;
             return (

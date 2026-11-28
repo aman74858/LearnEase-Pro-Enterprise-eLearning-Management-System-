@@ -78,7 +78,7 @@ const PricingPlans = () => {
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:items-stretch">
           {plans.map((plan, idx) => (
             <motion.div
               key={idx}
@@ -87,9 +87,9 @@ const PricingPlans = () => {
               viewport={{ once: true }}
               transition={{ duration: 0.45, delay: idx * 0.1, ease: 'easeOut' }}
               whileHover={{ y: plan.isPopular ? -4 : -6 }}
-              className={`rounded-3xl p-8 flex flex-col justify-between transition-all duration-200 relative ${
+              className={`rounded-3xl p-6 sm:p-8 flex flex-col justify-between transition-all duration-200 relative ${
                 plan.isPopular
-                  ? 'bg-white dark:bg-[#18202C] border-2 border-[#128F80] shadow-card-hover scale-105 z-10'
+                  ? 'bg-white dark:bg-[#18202C] border-2 border-[#128F80] shadow-card-hover lg:scale-105 z-10 mt-4 lg:mt-0'
                   : 'bg-white dark:bg-[#18202C] border border-gray-100 dark:border-gray-800 shadow-soft hover:shadow-card'
               }`}
             >

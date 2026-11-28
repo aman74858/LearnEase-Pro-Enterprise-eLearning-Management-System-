@@ -119,8 +119,8 @@ const StudentOverview = () => {
 
       {/* Continue Learning Widget */}
       {latestCourse && (
-        <div className="bg-white dark:bg-[#18202C] rounded-3xl p-6 sm:p-8 border border-gray-100 dark:border-gray-800 shadow-soft">
-          <div className="flex items-center justify-between mb-6">
+        <div className="bg-white dark:bg-[#18202C] rounded-3xl p-5 sm:p-8 border border-gray-100 dark:border-gray-800 shadow-soft">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
             <div>
               <span className="text-xs font-bold uppercase tracking-wider text-[#128F80]">
                 Resume Learning
@@ -155,8 +155,8 @@ const StudentOverview = () => {
 
       {/* Upcoming Live Classes Widget */}
       {upcomingClasses.length > 0 && (
-        <div className="bg-white dark:bg-[#18202C] rounded-3xl p-6 sm:p-8 border border-gray-100 dark:border-gray-800 shadow-soft">
-          <div className="flex items-center justify-between mb-6">
+        <div className="bg-white dark:bg-[#18202C] rounded-3xl p-5 sm:p-8 border border-gray-100 dark:border-gray-800 shadow-soft">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
             <h3 className="font-heading font-bold text-lg text-gray-900 dark:text-white flex items-center gap-2">
               <Video className="w-5 h-5 text-[#F45B48]" />
               Upcoming Live Sessions

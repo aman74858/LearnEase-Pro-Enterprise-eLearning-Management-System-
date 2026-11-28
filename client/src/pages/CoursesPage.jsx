@@ -127,6 +127,66 @@ const CoursesPage = () => {
           </div>
         </div>
 
+        {/* Mobile Filter Drawer */}
+        {mobileFilterOpen && (
+          <>
+            <div
+              className="fixed inset-0 z-40 bg-black/40 lg:hidden"
+              onClick={() => setMobileFilterOpen(false)}
+            />
+            <div className="fixed inset-y-0 left-0 z-50 w-72 bg-white dark:bg-[#18202C] border-r border-gray-100 dark:border-gray-800 p-6 overflow-y-auto lg:hidden flex flex-col gap-6 shadow-2xl">
+              <div className="flex items-center justify-between pb-4 border-b border-gray-100 dark:border-gray-800">
+                <h3 className="font-heading font-bold text-base text-[#151B24] dark:text-white flex items-center gap-2">
+                  <SlidersHorizontal className="w-4 h-4 text-[#128F80]" />
+                  Filter Courses
+                </h3>
+                <button onClick={() => setMobileFilterOpen(false)} className="text-gray-400 hover:text-gray-700 dark:hover:text-white">
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+
+              {/* Category */}
+              <div>
+                <label className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-3">Category</label>
+                <div className="space-y-1.5 max-h-56 overflow-y-auto pr-1">
+                  <button onClick={() => { setSelectedCategory('all'); setPage(1); }} className={`w-full text-left px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${selectedCategory === 'all' ? 'bg-[#128F80] text-white font-semibold' : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-slate-800'}`}>All Categories</button>
+                  {categories.map((c) => (
+                    <button key={c._id} onClick={() => { setSelectedCategory(c.slug); setPage(1); }} className={`w-full text-left px-3 py-1.5 rounded-lg text-xs font-medium transition-colors flex items-center justify-between ${selectedCategory === c.slug ? 'bg-[#128F80] text-white font-semibold' : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-slate-800'}`}>
+                      <span className="truncate">{c.name}</span>
+                      <span className="text-[10px] opacity-70">({c.courseCount || 0})</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Level */}
+              <div>
+                <label className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-3">Difficulty Level</label>
+                <div className="space-y-1.5">
+                  {['all', 'Beginner', 'Intermediate', 'Advanced', 'All Levels'].map((lvl) => (
+                    <button key={lvl} onClick={() => { setLevel(lvl); setPage(1); }} className={`w-full text-left px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${level === lvl ? 'bg-[#128F80] text-white font-semibold' : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-slate-800'}`}>{lvl === 'all' ? 'All Difficulties' : lvl}</button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Price */}
+              <div>
+                <label className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-3">Tuition</label>
+                <div className="grid grid-cols-3 gap-1.5">
+                  {[{ id: 'all', label: 'All' }, { id: 'free', label: 'Free' }, { id: 'paid', label: 'Paid' }].map((p) => (
+                    <button key={p.id} onClick={() => { setPriceType(p.id); setPage(1); }} className={`py-1.5 text-center rounded-lg text-xs font-medium transition-colors ${priceType === p.id ? 'bg-[#128F80] text-white font-semibold' : 'bg-gray-50 dark:bg-slate-800 text-gray-600 dark:text-gray-300 hover:bg-gray-100'}`}>{p.label}</button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="flex gap-3 pt-2 border-t border-gray-100 dark:border-gray-800">
+                <button onClick={clearAllFilters} className="flex-1 py-2 rounded-xl text-xs font-semibold border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300">Reset All</button>
+                <button onClick={() => setMobileFilterOpen(false)} className="flex-1 py-2 rounded-xl text-xs font-semibold bg-[#128F80] text-white">Apply</button>
+              </div>
+            </div>
+          </>
+        )}
+
         {/* Content Layout: Sidebar + Course Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
           {/* Filters Sidebar (Desktop) */}
